@@ -4,12 +4,23 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>placementhub — Campus Placement Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <header class="site-header">
     <nav class="navbar container">
-      <a href="#hero" class="brand">placement<span class="brand-accent">hub</span></a>
+      <a href="#hero" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </span>
+        <span>placement<span class="brand-accent">hub</span></span>
+      </a>
 
       <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">
         <span class="hamburger"></span>
@@ -31,24 +42,48 @@
     <section id="hero" class="hero">
       <div class="container hero-inner">
         <div class="hero-content">
+          <span class="hero-badge">Campus Placement Platform</span>
           <h1>Your campus placement journey starts here.</h1>
           <p class="lead">Discover placement opportunities, apply with confidence, track your applications, and prepare for interviews — all in one place.</p>
 
           <div class="hero-actions">
-            <a href="#features" class="btn btn-primary" data-scroll>Explore Jobs</a>
-            <a href="register.html" class="btn btn-secondary">Get Started</a>
+            <a href="#features" class="btn btn-primary btn-lg" data-scroll>Explore Jobs</a>
+            <a href="register.html" class="btn btn-secondary btn-lg">Get Started</a>
           </div>
         </div>
 
         <div class="hero-visual" aria-hidden="true">
-          <div class="card card-visual">
-            <svg width="160" height="120" viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="160" height="120" rx="12" fill="#EFF6FF" />
-              <rect x="12" y="16" width="136" height="16" rx="4" fill="#E6F2FF" />
-              <rect x="12" y="44" width="96" height="12" rx="4" fill="#CFE6FF" />
-              <rect x="12" y="66" width="136" height="8" rx="4" fill="#E6F2FF" />
-              <circle cx="128" cy="54" r="18" fill="#60A5FA" />
-            </svg>
+          <div class="card-visual">
+            <div class="preview-header">
+              <div class="preview-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="preview-label">PlacementHub Portal</span>
+            </div>
+            <div class="preview-metrics">
+              <div class="preview-metric">
+                <span>Eligibility Check</span>
+                <strong>Instant Match</strong>
+              </div>
+              <div class="preview-metric">
+                <span>Application Status</span>
+                <strong>Real-time</strong>
+              </div>
+            </div>
+            <div class="preview-rows">
+              <div class="preview-row">
+                <span>Branch &amp; CGPA Screening</span>
+                <span class="badge badge-active">Eligible</span>
+              </div>
+              <div class="preview-row">
+                <span>Campus Drive Tracking</span>
+                <span class="badge badge-shortlisted">Shortlisted</span>
+              </div>
+              <div class="preview-row">
+                <span>Offer Stage Updates</span>
+                <span class="badge badge-applied">Applied</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -61,16 +96,36 @@
 
         <div class="features-grid">
           <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+            </div>
             <h3>Discover Opportunities</h3>
             <p>Browse internships and full-time roles from partnered companies, filtered by degree, location, and domain.</p>
           </article>
 
           <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" x2="8" y1="13" y2="13" />
+                <line x1="16" x2="8" y1="17" y2="17" />
+              </svg>
+            </div>
             <h3>Track Applications</h3>
             <p>Maintain a neat view of your submitted applications, statuses, and upcoming interviews — all in one place.</p>
           </article>
 
           <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
             <h3>Placement Readiness</h3>
             <p>Get recommendations on areas to improve and resources to prepare. (Readiness tools coming soon.)</p>
           </article>
@@ -114,11 +169,13 @@
 
     <section id="final-cta" class="final-cta">
       <div class="container">
-        <h3>Ready to explore placement opportunities?</h3>
-        <a href="#features" class="btn btn-primary btn-lg" data-scroll>Start Exploring</a>
+        <div class="final-cta-card">
+          <h3>Ready to explore placement opportunities?</h3>
+          <p>Sign in or create your campus placement profile to get started.</p>
+          <a href="#features" class="btn btn-primary btn-lg" data-scroll>Start Exploring</a>
+        </div>
       </div>
     </section>
-
   </main>
 
   <footer class="site-footer">
