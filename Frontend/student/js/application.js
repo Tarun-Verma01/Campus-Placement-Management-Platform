@@ -1,3 +1,4 @@
+
 const currentStudent = authGuard();
 
 const API_URL = "https://placementhub-api-crl7.onrender.com/api";
@@ -93,8 +94,17 @@ async function loadMyApplications() {
             card.querySelector('[data-field="appliedAt"]').textContent =
                 formatDate(application.appliedAt);
 
-            card.querySelector('[data-field="status"]').textContent =
-                application.status || "Applied";
+            const statusValue = application.status || "Applied";
+            const statusEl = card.querySelector('[data-field="status"]');
+            const statusClasses = {
+                Applied: "badge-applied",
+                Shortlisted: "badge-shortlisted",
+                Interview: "badge-interview",
+                Selected: "badge-selected",
+                Rejected: "badge-rejected"
+            };
+            statusEl.textContent = statusValue;
+            statusEl.className = "status badge " + (statusClasses[statusValue] || "badge-neutral");
 
             container.appendChild(card);
         });
@@ -134,3 +144,4 @@ function formatDate(value) {
 }
 
 loadMyApplications();
+
