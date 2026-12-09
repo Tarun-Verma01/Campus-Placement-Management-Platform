@@ -1,52 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Login — placementhub</title>
-    <link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Login — placementhub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="auth-page">
-
-    <div class="auth-card">
-        <div class="auth-header">
-            <a href="index.html" class="auth-brand">placement<span>hub</span></a>
-            <h1 class="auth-title">Welcome back</h1>
-            <p class="auth-subtitle">Student Login</p>
-        </div>
-
-        <div class="auth-form">
-            <div class="form-group">
-                <label for="loginEmail">Email</label>
-                <input
-                    type="email"
-                    id="loginEmail"
-                    class="auth-input"
-                    placeholder="Enter your email"
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="loginPassword">Password</label>
-                <input
-                    type="password"
-                    id="loginPassword"
-                    class="auth-input"
-                    placeholder="Enter your password"
-                >
-            </div>
-
-            <button type="button" id="loginBtn" class="auth-btn">
-                Login
-            </button>
-        </div>
-
-        <div class="auth-footer">
-            Don't have an account? <a href="register.html">Register</a>
-        </div>
+  <div class="auth-card">
+    <div class="auth-header">
+      <a href="index.html" class="auth-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </span>
+        <div>placement<span>hub</span></div>
+      </a>
+      <h1 class="auth-title">Welcome back</h1>
+      <p class="auth-subtitle">Sign in to access your PlacementHub portal</p>
     </div>
 
-    <script src="js/login.js"></script>
+    <div class="auth-form">
+      <div class="form-group">
+        <label for="loginEmail">Email</label>
+        <input
+          type="email"
+          id="loginEmail"
+          class="auth-input"
+          placeholder="Enter your email"
+        />
+      </div>
 
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input
+          type="password"
+          id="loginPassword"
+          class="auth-input"
+          placeholder="Enter your password"
+        />
+      </div>
+
+      <button type="button" id="loginBtn" class="auth-btn">
+        Login
+      </button>
+    </div>
+
+    <div class="auth-footer">
+      Don't have an account? <a href="register.html">Register</a>
+    </div>
+  </div>
+
+  <script src="js/login.js"></script>
 </body>
 </html>
