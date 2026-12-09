@@ -1,5 +1,6 @@
 // Backend API address
 const API_URL = "https://placementhub-api-crl7.onrender.com/api";
+
 // Store data received from MongoDB
 let students = [];
 let jobs = [];
@@ -66,19 +67,31 @@ async function showStats() {
         const statistics = [
             {
                 label: "Registered Students",
-                value: students.length
+                value: students.length,
+                caption: "Total accounts",
+                iconClass: "stat-icon--students",
+                icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
             },
             {
                 label: "Jobs Posted",
-                value: allJobs.length
+                value: allJobs.length,
+                caption: "Active listings",
+                iconClass: "stat-icon--jobs",
+                icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`
             },
             {
                 label: "Companies",
-                value: companies.length
+                value: companies.length,
+                caption: "Hiring partners",
+                iconClass: "stat-icon--companies",
+                icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>`
             },
             {
                 label: "Applications",
-                value: applications.length
+                value: applications.length,
+                caption: "Total submissions",
+                iconClass: "stat-icon--applications",
+                icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>`
             }
         ];
 
@@ -88,8 +101,14 @@ async function showStats() {
         statsRow.innerHTML = statistics.map(function (stat) {
             return `
                 <div class="stat-card">
-                    <h4>${stat.label}</h4>
-                    <p>${stat.value}</p>
+                    <div class="stat-top">
+                        <h4>${stat.label}</h4>
+                        <span class="stat-icon ${stat.iconClass}" aria-hidden="true">${stat.icon}</span>
+                    </div>
+                    <div class="stat-bottom">
+                        <p>${stat.value}</p>
+                        <span class="stat-caption">${stat.caption}</span>
+                    </div>
                 </div>
             `;
         }).join("");
@@ -112,6 +131,35 @@ async function showStats() {
 // 3. APPLICATION MANAGEMENT
 // ==========================================
 
+function renderApplicationStatusBadge(cell, status) {
+    const label = status || "—";
+    const statusMap = {
+        Applied: "badge-applied",
+        Shortlisted: "badge-shortlisted",
+        Selected: "badge-selected",
+        Rejected: "badge-rejected"
+    };
+
+    const badge = document.createElement("span");
+    badge.className = "badge " + (statusMap[label] || "badge-neutral");
+    badge.textContent = label;
+
+    cell.replaceChildren(badge);
+}
+
+
+function updateSectionCount(elementId, count) {
+    const countElement = document.getElementById(elementId);
+
+    if (!countElement) {
+        return;
+    }
+
+    countElement.textContent = count;
+    countElement.style.display = "inline-flex";
+}
+
+
 function showApplications(applications) {
     const tableBody = document.getElementById("applicationsBody");
     const emptyMessage = document.getElementById("applicationsEmpty");
@@ -119,33 +167,40 @@ function showApplications(applications) {
 
     tableBody.replaceChildren();
     errorMessage.style.display = "none";
+    updateSectionCount("applicationsCount", applications.length);
 
     applications.forEach(function (application) {
         const row = document.createElement("tr");
 
         // Display application information
-        const values = [
-            application.studentEmail,
-            application.company,
-            application.role,
-            formatApplicationDate(application.appliedAt)
+        const columns = [
+            { value: application.studentEmail, className: "cell-email" },
+            { value: application.company, className: "cell-primary" },
+            { value: application.role, className: "" },
+            { value: formatApplicationDate(application.appliedAt), className: "cell-num" }
         ];
 
-        values.forEach(function (value) {
+        columns.forEach(function (column) {
             const cell = document.createElement("td");
-            cell.textContent = value || "—";
+            if (column.className) {
+                cell.className = column.className;
+            }
+            cell.textContent = column.value || "—";
             row.appendChild(cell);
         });
 
         // Display current status
         const statusCell = document.createElement("td");
         statusCell.className = "application-current-status";
-        statusCell.textContent = application.status || "—";
+        renderApplicationStatusBadge(statusCell, application.status);
 
         row.appendChild(statusCell);
 
         // Create status dropdown
         const actionCell = document.createElement("td");
+        const actionWrap = document.createElement("div");
+        actionWrap.className = "application-actions";
+
         const statusDropdown = document.createElement("select");
 
         statusDropdown.className = "application-status";
@@ -172,8 +227,9 @@ function showApplications(applications) {
         updateButton.dataset.applicationId = application._id || "";
         updateButton.disabled = !application._id;
 
-        actionCell.appendChild(statusDropdown);
-        actionCell.appendChild(updateButton);
+        actionWrap.appendChild(statusDropdown);
+        actionWrap.appendChild(updateButton);
+        actionCell.appendChild(actionWrap);
 
         row.appendChild(actionCell);
         tableBody.appendChild(row);
@@ -249,7 +305,7 @@ async function updateApplicationStatus(button) {
         }
 
         // Update the table after server confirmation
-        statusCell.textContent = data.status;
+        renderApplicationStatusBadge(statusCell, data.status);
 
     } catch (error) {
         alert(
@@ -309,29 +365,56 @@ function showJobs() {
     const emptyMessage = document.getElementById("jobsEmpty");
 
     tableBody.replaceChildren();
+    updateSectionCount("jobsCount", jobs.length);
 
     jobs.forEach(function (job) {
         const row = document.createElement("tr");
 
-        const values = [
-            job.company,
-            job.role,
-            job.location,
-            job.salary,
-            job.minCGPA,
-            Array.isArray(job.branches)
-                ? job.branches.join(", ")
-                : "—",
-            formatJobDate(job.deadline)
-        ];
+        const companyCell = document.createElement("td");
+        companyCell.className = "cell-primary";
+        companyCell.textContent = job.company ?? "—";
+        row.appendChild(companyCell);
 
-        values.forEach(function (value) {
-            const cell = document.createElement("td");
+        const roleCell = document.createElement("td");
+        roleCell.textContent = job.role ?? "—";
+        row.appendChild(roleCell);
 
-            cell.textContent = value ?? "—";
+        const locationCell = document.createElement("td");
+        locationCell.textContent = job.location ?? "—";
+        row.appendChild(locationCell);
 
-            row.appendChild(cell);
-        });
+        const salaryCell = document.createElement("td");
+        salaryCell.className = "cell-num";
+        salaryCell.textContent = job.salary ?? "—";
+        row.appendChild(salaryCell);
+
+        const cgpaCell = document.createElement("td");
+        cgpaCell.className = "cell-num";
+        cgpaCell.textContent = job.minCGPA ?? "—";
+        row.appendChild(cgpaCell);
+
+        const branchesCell = document.createElement("td");
+        if (Array.isArray(job.branches) && job.branches.length > 0) {
+            const tagList = document.createElement("div");
+            tagList.className = "tag-list";
+
+            job.branches.forEach(function (branch) {
+                const tag = document.createElement("span");
+                tag.className = "tag";
+                tag.textContent = branch;
+                tagList.appendChild(tag);
+            });
+
+            branchesCell.appendChild(tagList);
+        } else {
+            branchesCell.textContent = "—";
+        }
+        row.appendChild(branchesCell);
+
+        const deadlineCell = document.createElement("td");
+        deadlineCell.className = "cell-num";
+        deadlineCell.textContent = formatJobDate(job.deadline);
+        row.appendChild(deadlineCell);
 
         // Edit button
         const actionCell = document.createElement("td");
@@ -340,7 +423,7 @@ function showJobs() {
         const editButton = document.createElement("button");
 
         editButton.type = "button";
-        editButton.className = "btn btn-small";
+        editButton.className = "btn btn-outline btn-small";
         editButton.textContent = "Edit";
         editButton.dataset.editJobId = job._id || "";
 
@@ -450,7 +533,13 @@ function editJob(jobId) {
 
     document.getElementById("jobFormMessage").style.display = "none";
 
-    document.getElementById("jobManagement").scrollIntoView({
+    const jobView = document.getElementById("jobManagement");
+    if (jobView && jobView.hidden) {
+        switchDashboardView("jobManagement");
+    }
+
+    window.scrollTo({
+        top: 0,
         behavior: "smooth"
     });
 }
@@ -650,6 +739,7 @@ function showStudents() {
     const emptyMessage = document.getElementById("studentsEmpty");
 
     tableBody.replaceChildren();
+    updateSectionCount("studentsCount", students.length);
 
     students.forEach(function (student) {
         const row = document.createElement("tr");
@@ -659,17 +749,19 @@ function showStudents() {
             row.className = "row-blocked";
         }
 
-        const values = [
-            student.name,
-            student.email,
-            student.branch,
-            student.cgpa
+        const columns = [
+            { value: student.name, className: "cell-primary" },
+            { value: student.email, className: "cell-email" },
+            { value: student.branch, className: "" },
+            { value: student.cgpa, className: "cell-num" }
         ];
 
-        values.forEach(function (value) {
+        columns.forEach(function (column) {
             const cell = document.createElement("td");
-
-            cell.textContent = value ?? "—";
+            if (column.className) {
+                cell.className = column.className;
+            }
+            cell.textContent = column.value ?? "—";
 
             row.appendChild(cell);
         });
@@ -696,7 +788,7 @@ function showStudents() {
         button.type = "button";
 
         button.className = blocked
-            ? "btn btn-outline btn-small"
+            ? "btn btn-unblock btn-small"
             : "btn btn-danger btn-small";
 
         button.textContent = blocked ? "Unblock" : "Block";
@@ -803,13 +895,21 @@ function showBranchTable() {
         const row = document.createElement("tr");
 
         const branchCell = document.createElement("td");
+        branchCell.className = "cell-primary";
         branchCell.textContent = branch;
 
         const countCell = document.createElement("td");
+        countCell.className = "cell-num";
         countCell.textContent = count;
 
         const percentageCell = document.createElement("td");
-        percentageCell.textContent = percentage + "%";
+
+        const shareWrap = document.createElement("div");
+        shareWrap.className = "branch-share";
+
+        const pctText = document.createElement("span");
+        pctText.className = "branch-pct";
+        pctText.textContent = percentage + "%";
 
         // Create percentage bar
         const barTrack = document.createElement("div");
@@ -820,7 +920,9 @@ function showBranchTable() {
         barFill.style.width = percentage + "%";
 
         barTrack.appendChild(barFill);
-        percentageCell.appendChild(barTrack);
+        shareWrap.appendChild(pctText);
+        shareWrap.appendChild(barTrack);
+        percentageCell.appendChild(shareWrap);
 
         row.appendChild(branchCell);
         row.appendChild(countCell);
@@ -835,7 +937,138 @@ function showBranchTable() {
 
 
 // ==========================================
-// 7. START DASHBOARD
+// 7. NAVIGATION & VIEW SWITCHING
+// ==========================================
+
+function switchDashboardView(viewId) {
+    const views = Array.from(
+        document.querySelectorAll(".dashboard-view[data-view]")
+    );
+    const navLinks = Array.from(
+        document.querySelectorAll(".nav-link[data-section]")
+    );
+
+    if (views.length === 0) {
+        return;
+    }
+
+    const hasTarget = views.some(function (view) {
+        return view.dataset.view === viewId;
+    });
+    const activeViewId = hasTarget ? viewId : "overview";
+
+    views.forEach(function (view) {
+        const isActive = view.dataset.view === activeViewId;
+        view.hidden = !isActive;
+        view.classList.toggle("is-active", isActive);
+    });
+
+    let activeLink = null;
+
+    navLinks.forEach(function (link) {
+        const isMatch = link.dataset.section === activeViewId;
+        link.classList.toggle("active", isMatch);
+
+        if (isMatch) {
+            link.setAttribute("aria-current", "page");
+            activeLink = link;
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+
+    if (activeLink) {
+        const title = activeLink.dataset.title || "Admin Dashboard";
+        const topbarTitle = document.getElementById("topbarTitle");
+        const topbarCrumb = document.getElementById("topbarSectionCrumb");
+
+        if (topbarTitle) {
+            topbarTitle.textContent = title;
+        }
+
+        if (topbarCrumb) {
+            topbarCrumb.textContent = title;
+        }
+    }
+
+    window.scrollTo(0, 0);
+}
+
+
+function setupNavigationUI(currentAdmin) {
+    const adminEmail = currentAdmin && currentAdmin.email
+        ? currentAdmin.email
+        : "Admin Portal";
+
+    const topbarEmail = document.getElementById("adminEmail");
+    const sidebarEmail = document.getElementById("sidebarAdminEmail");
+
+    if (topbarEmail) {
+        topbarEmail.textContent = adminEmail;
+    }
+
+    if (sidebarEmail) {
+        sidebarEmail.textContent = adminEmail;
+    }
+
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.getElementById("sidebarBackdrop");
+    const openBtn = document.getElementById("sidebarOpenBtn");
+    const closeBtn = document.getElementById("sidebarCloseBtn");
+    const navLinks = Array.from(
+        document.querySelectorAll(".nav-link[data-section]")
+    );
+
+    function setDrawerOpen(isOpen) {
+        if (!sidebar || !backdrop) {
+            return;
+        }
+
+        sidebar.classList.toggle("open", isOpen);
+        backdrop.classList.toggle("visible", isOpen);
+
+        if (openBtn) {
+            openBtn.setAttribute("aria-expanded", String(isOpen));
+        }
+    }
+
+    if (openBtn) {
+        openBtn.addEventListener("click", function () {
+            setDrawerOpen(true);
+        });
+    }
+
+    if (closeBtn) {
+        closeBtn.addEventListener("click", function () {
+            setDrawerOpen(false);
+        });
+    }
+
+    if (backdrop) {
+        backdrop.addEventListener("click", function () {
+            setDrawerOpen(false);
+        });
+    }
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && sidebar && sidebar.classList.contains("open")) {
+            setDrawerOpen(false);
+        }
+    });
+
+    navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+            switchDashboardView(link.dataset.section);
+            setDrawerOpen(false);
+        });
+    });
+
+    switchDashboardView("overview");
+}
+
+
+// ==========================================
+// 8. START DASHBOARD
 // ==========================================
 
 async function initDashboard() {
@@ -845,6 +1078,8 @@ async function initDashboard() {
     if (!currentAdmin) {
         return;
     }
+
+    setupNavigationUI(currentAdmin);
 
     try {
         await loadStudents();
