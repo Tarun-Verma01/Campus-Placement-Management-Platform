@@ -4,69 +4,153 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Student Dashboard — placementhub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/student.css" />
 </head>
 <body>
   <div class="app">
-    <aside class="sidebar">
-      <a href="../index.html" class="brand">placement<span style="color:#1d4ed8">hub</span></a>
-      <nav class="nav">
-        <a href="dashboard.html" class="active">Dashboard</a>
-        <a href="jobs.html">Jobs</a>
-        <a href="applications.html">Applications</a>
-        <a href="profile.html">Profile</a>
-      </nav>
-      <div id="logoutBtn"><button type="button" class="btn-outline" onclick="logout()">Logout</button></div>
-    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
 
-    <main class="main container dashboard-page">
-      <div class="header-row">
-        <div>
-          <h2 id="welcome">Welcome</h2>
-          <div id="studentEmail" style="color:var(--muted)"></div>
-        </div>
+    <aside class="sidebar" id="sidebar" aria-label="Student sidebar navigation">
+      <div class="sidebar-top">
+        <a href="../index.html" class="brand" aria-label="placementhub home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+          </span>
+          <span>placement<span class="brand-accent">hub</span></span>
+        </a>
+        <button type="button" class="sidebar-close" id="sidebarCloseBtn" aria-label="Close navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
       </div>
 
-      <section class="dashboard-section dashboard-overview" aria-labelledby="overviewHeading">
-        <h3 id="overviewHeading">Application Overview</h3>
-        <div class="stats" id="statsRow">
-        <!-- Stats populated by JS -->
-        </div>
-      </section>
+      <div class="sidebar-profile">
+        <span class="role-tag">Student</span>
+        <span class="sidebar-user-email" id="sidebarStudentEmail">Student Portal</span>
+      </div>
 
-      <section class="dashboard-section eligibility-section" aria-labelledby="eligibilityHeading">
-        <h3 id="eligibilityHeading">Eligibility Snapshot</h3>
-        <div class="card eligibility-snapshot" id="eligibilitySnapshot">
-          <!-- Eligibility information populated by JS -->
-        </div>
-      </section>
+      <nav class="nav" aria-label="Student navigation">
+        <span class="nav-label">Workspace</span>
+        <a href="dashboard.html" class="active" aria-current="page">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="9" x="3" y="3" rx="1" />
+            <rect width="7" height="5" x="14" y="3" rx="1" />
+            <rect width="7" height="9" x="14" y="12" rx="1" />
+            <rect width="7" height="5" x="3" y="16" rx="1" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="jobs.html">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+          </svg>
+          <span>Jobs</span>
+        </a>
+        <a href="applications.html">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" x2="8" y1="13" y2="13" />
+            <line x1="16" x2="8" y1="17" y2="17" />
+            <line x1="10" x2="8" y1="9" y2="9" />
+          </svg>
+          <span>Applications</span>
+        </a>
+        <a href="profile.html">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Profile</span>
+        </a>
+      </nav>
 
-      <section class="dashboard-section deadlines-section" aria-labelledby="deadlinesHeading">
-        <h3 id="deadlinesHeading">Upcoming Deadlines</h3>
-        <div class="deadline-list" id="upcomingDeadlines">
-          <!-- Upcoming deadlines populated by JS -->
-        </div>
-      </section>
+      <div id="logoutBtn">
+        <button type="button" class="btn-outline" onclick="logout()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" x2="9" y1="12" y2="12" />
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
 
-      <!-- <section class="dashboard-section recommended-section" aria-labelledby="recommendedHeading">
-        <h3 id="recommendedHeading">Recommended Jobs</h3>
-        <div class="recommended" id="recommendedJobs"></div>
-      </section> -->
-
-      <!-- <section class="card readiness dashboard-section" aria-labelledby="readinessHeading">
-        <h3 id="readinessHeading">Placement Readiness</h3>
-        <div class="readiness">
-          <div style="display:flex;align-items:center;justify-content:space-between">
-            <div id="readinessPercent">0%</div>
-            <div style="color:var(--muted);font-size:0.9rem">Simple score shown here</div>
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="sidebarOpenBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+          </button>
+          <div class="topbar-heading">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <span>PlacementHub</span>
+              <span class="breadcrumb-sep" aria-hidden="true">/</span>
+              <span>Student</span>
+              <span class="breadcrumb-sep" aria-hidden="true">/</span>
+              <span>Dashboard</span>
+            </nav>
+            <h1 class="topbar-title">Dashboard</h1>
           </div>
-          <div class="progress mt-8" style="margin-top:8px">
-            <span id="progressBar" style="width:0%"></span>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-profile">
+            <span class="user-avatar" id="studentAvatar" aria-hidden="true">ST</span>
+            <div class="user-meta">
+              <span class="user-name" id="studentPortalName">Student</span>
+              <span class="user-email" id="studentPortalEmail">Student Portal</span>
+            </div>
           </div>
         </div>
-      </section> -->
+      </header>
 
-    </main>
+      <main class="main">
+        <div class="dashboard-content dashboard-page">
+          <div class="section-header">
+            <div>
+              <h2 id="welcome">Welcome</h2>
+              <p class="section-sub" id="studentEmail">Overview of your campus placement activity and upcoming drives.</p>
+            </div>
+          </div>
+
+          <section class="dashboard-section dashboard-overview" aria-labelledby="overviewHeading">
+            <h3 id="overviewHeading">Application Overview</h3>
+            <div class="stats" id="statsRow">
+              <!-- Stats populated by JS -->
+            </div>
+          </section>
+
+          <section class="dashboard-section eligibility-section" aria-labelledby="eligibilityHeading">
+            <h3 id="eligibilityHeading">Eligibility Snapshot</h3>
+            <div class="card eligibility-snapshot" id="eligibilitySnapshot">
+              <!-- Eligibility information populated by JS -->
+            </div>
+          </section>
+
+          <section class="dashboard-section deadlines-section" aria-labelledby="deadlinesHeading">
+            <h3 id="deadlinesHeading">Upcoming Deadlines</h3>
+            <div class="deadline-list" id="upcomingDeadlines">
+              <!-- Upcoming deadlines populated by JS -->
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
   </div>
 
   <script src="js/common.js"></script>
