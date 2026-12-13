@@ -398,11 +398,11 @@ Potential areas to consider, depending on project requirements:
 
 Add the confirmed project contributors and their GitHub profiles here.
 
-| Contributor | GitHub |
+| Contributor |
 |---|---|
-| Tarun Verma | [@Tarun-Verma01](https://github.com/Tarun-Verma01) |
-| Team member 2 | `GitHub username pending` |
-| Team member 3 | `GitHub username pending` |
+| Tarun Verma |
+| Bhrat |
+| Arshdeep |
 
 ---
 
