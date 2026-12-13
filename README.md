@@ -1,223 +1,244 @@
-# Campus Placement Management Platform
+<div align="center">
 
-A web-based placement management system designed to centralize campus recruitment workflows for students and placement administrators.
+# PlacementHub
+### Campus Placement Management Platform
 
-The platform provides student and administrative interfaces for managing placement profiles, browsing job opportunities, evaluating eligibility, tracking applications, and monitoring placement activity. The project combines a JavaScript frontend with a Node.js and Express backend and MongoDB for data persistence.
+A full-stack web application that brings student placement activities and administrative workflows into one centralized platform.
+
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express.js-API-000000?logo=express&logoColor=white)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+
+<!-- Add your deployment URLs after deployment -->
+[![Live Demo](https://img.shields.io/badge/Live-Demo-2ea44f?style=for-the-badge)](FRONTEND_DEPLOYMENT_LINK)
+
+**Live Application:** `FRONTEND_DEPLOYMENT_LINK`  
+**Backend API:** `BACKEND_DEPLOYMENT_LINK`
+
+</div>
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Problem Statement](#problem-statement)
+- [Solution](#solution)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [System Architecture](#system-architecture)
+- [Repository Structure](#repository-structure)
+- [Application Screenshots](#application-screenshots)
+- [Placement and Eligibility Logic](#placement-and-eligibility-logic)
+- [Authentication and Session Handling](#authentication-and-session-handling)
+- [API Overview](#api-overview)
+- [Getting Started](#getting-started)
+- [Environment Configuration](#environment-configuration)
+- [Testing and Code Quality](#testing-and-code-quality)
+- [Security Notes](#security-notes)
+- [Project Status](#project-status)
+- [Future Improvements](#future-improvements)
+- [Contributors](#contributors)
 
 ## Overview
 
-Campus placement processes often rely on disconnected spreadsheets, forms, emails, and manual updates. These workflows make it difficult to maintain consistent student records, communicate placement opportunities, and track application progress.
+PlacementHub is a campus placement management platform with separate experiences for students and placement administrators. It is designed to organize student profiles, job opportunities, eligibility checks, applications, and placement-related administration in one application.
 
-The Campus Placement Management Platform aims to bring these activities into a single application with dedicated interfaces for students and administrators.
+The frontend is built with React and Vite. It communicates with a Node.js and Express backend through a JSON API, while MongoDB provides persistent data storage.
+
+## Problem Statement
+
+Campus recruitment workflows can become fragmented across spreadsheets, forms, emails, and manual status updates. This makes it harder to maintain consistent student information, communicate job requirements, determine eligibility, and track applications.
+
+## Solution
+
+PlacementHub provides a shared platform with role-specific interfaces:
+
+- **Students** can maintain their profile, discover opportunities, review eligibility and skill matching, apply for jobs, and track application progress.
+- **Administrators** can review placement activity and manage student records, job opportunities, and applications through an administrative portal.
+
+## Features
 
 ### Student Portal
 
-The student portal supports the following workflows:
-
-- Student registration and login
-- Profile creation and management
-- Academic information and skills management
-- Browsing available job opportunities
-- Checking eligibility based on branch and minimum CGPA
-- Viewing job skill-match percentages
-- Applying for eligible opportunities
-- Tracking submitted applications and their statuses
-- Viewing application summaries and upcoming deadlines
+- Student registration and login.
+- Protected student routes.
+- Student dashboard and placement overview.
+- View and manage personal, academic, and skills information.
+- Browse and filter job opportunities.
+- Check eligibility using branch and minimum CGPA requirements.
+- View a skill-match percentage for job requirements.
+- Submit applications to eligible opportunities.
+- Track submitted applications and their statuses.
 
 ### Admin Portal
 
-The admin portal provides administrative functionality for:
+- Protected administrator area.
+- Placement overview dashboard.
+- View and manage student records.
+- Manage job postings.
+- Review and manage applications.
+- View placement-related counts and summaries.
 
-- Viewing placement dashboard statistics
-- Monitoring registered students
-- Viewing job and company counts
-- Monitoring application counts
-- Viewing branch-wise student distribution
-- Managing student account access through blocking and unblocking
-
-Availability of individual features depends on the corresponding frontend and backend implementation.
-
-## Core Features
-
-### Authentication and Access Control
-
-- Student and administrator login interfaces
-- Student registration
-- JWT-based authentication support in the backend
-- Authentication middleware for protected API operations
-- Student account access management
-- Logout functionality
-
-Authentication verifies a user's identity, while authorization determines which operations that user is permitted to perform. Protected routes must enforce the appropriate access-control rules.
-
-### Job Management
-
-- Job listing and job information display
-- Company, role, location, and compensation details
-- Minimum CGPA and eligible branch requirements
-- Required skills and skill-match calculations
-- Eligibility evaluation
-- Application submission for eligible jobs
-
-### Student Profile Management
-
-- Personal and academic information
-- Branch and CGPA management
-- Skills management
-- Profile viewing and editing
-
-### Application Tracking
-
-- Viewing submitted applications
-- Displaying company and job information
-- Tracking application dates and statuses
-- Summarizing application progress
-
-### Administrative Dashboard
-
-- Student, job, company, and application statistics
-- Branch-wise student distribution
-- Student account status monitoring
-- Student blocking and unblocking operations
+> The feature list is based on the current repository README and the supplied React frontend source. Exact backend behavior and endpoint-level permissions still need to be checked against the latest backend source before this documentation is considered final.
 
 ## Technology Stack
 
-| Layer | Technologies |
+| Layer | Technology |
 |---|---|
-| Frontend | HTML5, CSS3, JavaScript |
-| Backend | Node.js, Express.js |
+| Frontend framework | React 19 |
+| Frontend build tool | Vite 8 |
+| Routing | React Router DOM 7 |
+| Frontend language | JavaScript (ES modules) |
+| Styling | CSS |
+| Backend runtime | Node.js |
+| Backend framework | Express.js |
 | Database | MongoDB |
-| Database ODM | Mongoose |
-| Authentication | JSON Web Tokens (JWT) |
-| Configuration | dotenv |
-| Middleware | Express middleware, CORS |
-| Development tools | Git, GitHub, VS Code, Live Server, Nodemon |
+| ODM | Mongoose |
+| Authentication | JWT-based API session (as described by the repository) |
+| API communication | Fetch API |
+| Version control | Git and GitHub |
 
 ## System Architecture
 
-The application follows a modular client-server architecture.
+The application uses a client-server architecture. The React client sends HTTP requests to the Express API. The backend handles routing and request processing, interacts with MongoDB through Mongoose models, and returns JSON responses.
 
-```text
-Frontend
-  │
-  │ HTTP requests / JSON
-  ▼
-Express API Server
-  │
-  ▼
-Route Handlers
-  │
-  ▼
-Authentication Middleware
-  │
-  ▼
-Controllers
-  │
-  ▼
-Mongoose Models
-  │
-  ▼
-MongoDB
+```mermaid
+flowchart TD
+    A[Student / Administrator] --> B[React + Vite Frontend]
+    B -->|HTTP requests / JSON| C[Node.js + Express API]
+    C --> D[API Routes]
+    D --> E[Authentication Middleware]
+    E --> F[Controllers]
+    F --> G[Mongoose Models]
+    G --> H[(MongoDB)]
+    H --> G
+    G --> F
+    F --> C
+    C -->|JSON response| B
 ```
 
-### Architectural Responsibilities
+### Main responsibilities
 
-- **Frontend:** Renders the user interface and sends API requests.
-- **Express server:** Initializes the application, registers middleware, and mounts API routes.
-- **Routes:** Map HTTP methods and paths to request handlers.
-- **Authentication middleware:** Verifies JWTs for protected operations.
-- **Controllers:** Handle request processing and business logic.
-- **Models:** Define data structures and provide database access through Mongoose.
-- **MongoDB:** Stores application data persistently.
-
-The backend separates routing, business logic, and data access to improve maintainability and make individual components easier to extend.
+| Component | Responsibility |
+|---|---|
+| React frontend | Renders pages, handles navigation and user interaction |
+| API service | Sends requests, attaches the available bearer token, and handles API errors |
+| Express backend | Exposes API endpoints and processes incoming requests |
+| Middleware | Handles cross-cutting request checks such as authentication |
+| Controllers | Process requests and coordinate application operations |
+| Mongoose models | Define and access persisted MongoDB data |
+| MongoDB | Stores application records |
 
 ## Repository Structure
 
+The repository currently contains the earlier frontend, the backend, and the newer React frontend source. The supplied frontend ZIP corresponds to the `FE/` application.
+
 ```text
 Campus-Placement-Management-Platform/
-├── Backend/
-│   ├── config/
-│   │   └── db.js
-│   ├── controllers/
-│   ├── Middleware/
-│   ├── models/
-│   ├── Routes/
-│   ├── .gitignore
+├── CE1/
+│   └── Frontend/             # Earlier frontend iteration
+├── CE2/
+│   └── Backend/              # Node.js / Express backend
+├── FE/                       # React + Vite frontend
+│   ├── public/
+│   ├── src/
+│   │   ├── components/       # Shared UI components
+│   │   ├── context/          # Authentication context/provider
+│   │   ├── hooks/            # Reusable hooks
+│   │   ├── layouts/          # Auth and portal layouts
+│   │   ├── lib/              # Session, navigation and placement logic
+│   │   ├── pages/
+│   │   │   ├── admin/
+│   │   │   ├── public/
+│   │   │   └── student/
+│   │   ├── services/         # API service layer
+│   │   └── styles/           # Application styles
+│   ├── .env.example
 │   ├── package.json
-│   ├── package-lock.json
-│   ├── server.js
-│   └── README.md
-│
-├── Frontend/
-│   ├── admin/
-│   ├── student/
-│   ├── css/
-│   ├── js/
-│   ├── index.html
-│   ├── login.html
-│   └── register.html
-│
+│   └── vite.config.js
+├── Screenshots/              # Application screenshots used in this README
 └── README.md
 ```
 
-The `Backend/README.md` file contains backend-specific architecture, configuration, and setup documentation.
+## Application Screenshots
 
-## Getting Started
+The following screenshots show the main public, student, and administrator interfaces of PlacementHub.
 
-### Prerequisites
+### Public Pages
 
-- Node.js and npm
-- A MongoDB database, either local or hosted
-- Git
+| Landing Page | Login Page |
+|---|---|
+| ![Landing page](Screenshots/LandingPage.png) | ![Login page](Screenshots/LoginPage.png) |
 
-### 1. Clone the repository
+![Registration page](Screenshots/RegistrationPage.png)
 
-```bash
-git clone https://github.com/Tarun-Verma01/Campus-Placement-Management-Platform.git
-cd Campus-Placement-Management-Platform
-```
+### Student Portal
 
-### 2. Configure the backend
+| Student Dashboard | Available Jobs |
+|---|---|
+| ![Student dashboard](Screenshots/Student-Dashboard.png) | ![Student jobs](Screenshots/Student-Jobs.png) |
 
-```bash
-cd Backend
-npm install
-```
+| My Applications | Student Profile |
+|---|---|
+| ![Student applications](Screenshots/Student-Applications.png) | ![Student profile](Screenshots/Student-Profile.png) |
 
-Create a local `.env` file using the variable names expected by the backend source code. Typical configuration includes a MongoDB connection URI, a JWT signing secret, and a server port.
+### Admin Portal
 
-Do not commit `.env` or expose credentials in frontend code.
+| Admin Dashboard | Student Management |
+|---|---|
+| ![Admin dashboard](Screenshots/Admin-Dashboard.png) | ![Admin students](Screenshots/Admin-students.png) |
 
-### 3. Start the backend
+| Job Management | Application Management |
+|---|---|
+| ![Admin jobs](Screenshots/Admin-Jobs.png) | ![Admin applications](Screenshots/Admin-Applications.png) |
 
-Use the npm script defined in `Backend/package.json`. For example, if configured:
+## Placement and Eligibility Logic
 
-```bash
-npm run dev
-```
+The supplied frontend implements placement-related helper functions in `FE/src/lib/placement.js`.
 
-The backend uses port `5000` by default in its current server configuration, unless overridden by the `PORT` environment variable.
+### Branch and CGPA eligibility
 
-### 4. Verify the API
+A student is considered eligible for a job when:
 
-When the server is running, open:
+1. The student's CGPA is a valid number and meets or exceeds the job's `minCGPA`.
+2. The student's branch matches at least one branch listed by the job.
+
+Branch values are normalized before comparison. The current frontend normalization maps `EEE` to `EE` and `CE` / `CIVIL` to `Civil`.
+
+### Skill match
+
+The frontend compares the student's skills with the job's required skills. It normalizes skill text, removes duplicate required skills, and calculates the percentage of required skills found in the student's skill list.
 
 ```text
-http://localhost:5000/api/health
+Skill Match (%) =
+(Matched Required Skills / Total Unique Required Skills) × 100
 ```
 
-A successful response confirms that the health-check endpoint is responding.
+When a job has no required skills, the frontend helper returns 100%.
 
-### 5. Run the frontend
+### Job filtering and sorting
 
-Open the frontend through a local development server, such as VS Code Live Server, and ensure its API requests point to the running backend.
+The frontend placement helper supports filtering by search text, location, job status, eligibility, and prior application. It also supports sorting by company, skill-match percentage, recommended order, and deadline.
 
-The exact frontend startup procedure and API base URL depend on the current frontend configuration.
+## Authentication and Session Handling
+
+The supplied React frontend contains an authentication context/provider and session utilities.
+
+- The login flow calls the backend authentication endpoint.
+- The frontend stores the returned role, user information, and token through its session utility.
+- The API service attaches the token as a bearer token when a session token is available.
+- The application checks the current session against the backend through `/auth/me`.
+- Student and administrator route groups are protected by role checks in the React router.
+- The frontend handles expired or rejected sessions and redirects users to the appropriate sign-in flow.
+
+Backend-side authentication and authorization details must be verified against the backend middleware and route files.
 
 ## API Overview
 
-The backend registers the following route prefixes:
+The current repository README identifies these API route prefixes:
 
 | Prefix | Purpose |
 |---|---|
@@ -227,50 +248,166 @@ The backend registers the following route prefixes:
 | `/api/admin` | Administrative operations |
 | `/api/health` | API health check |
 
-Refer to the backend route files and controllers for the specific endpoints, supported HTTP methods, request formats, and authentication requirements.
+The supplied frontend also calls authentication routes including `/auth/login` and `/auth/me` through its configured API base URL.
 
-## Security and Configuration
+> A complete endpoint reference (HTTP method, path, request body, response, and access role) will be added after the latest backend route and controller files have been reviewed. Do not treat the prefixes above as a complete endpoint list.
 
-- Keep `.env` and secret keys out of version control.
-- Validate request data before processing it.
-- Protect restricted operations with authentication and appropriate authorization checks.
-- Avoid returning sensitive information in API responses.
-- Configure CORS according to the application's deployment environment.
-- Use HTTPS and secure deployment settings in production.
+## Getting Started
 
-## Development Workflow
+### Prerequisites
 
-The project uses Git and GitHub for version control and collaboration.
+- Node.js and npm.
+- MongoDB database access (local MongoDB or MongoDB Atlas).
+- Git.
+- A code editor such as Visual Studio Code.
 
-A typical contribution workflow is:
+### 1. Clone the repository
 
-1. Update the local `main` branch.
-2. Create a feature branch.
-3. Implement and test the change.
-4. Commit the relevant files.
-5. Push the branch to GitHub.
-6. Open a pull request against `main`.
-7. Review and merge the pull request.
+```bash
+git clone https://github.com/Tarun-Verma01/Campus-Placement-Management-Platform.git
+cd Campus-Placement-Management-Platform
+```
 
-Keep changes focused and avoid committing generated dependencies, local configuration files, or secrets.
+### 2. Configure and start the backend
+
+```bash
+cd CE2/Backend
+npm install
+```
+
+Create the backend `.env` file using the variable names required by the backend's `.env.example` or source configuration. The exact variables and startup script will be documented after backend verification.
+
+Start the backend using the script defined in `CE2/Backend/package.json`.
+
+### 3. Configure and start the frontend
+
+Open a second terminal from the repository root:
+
+```bash
+cd FE
+npm install
+```
+
+Create the frontend environment file:
+
+```bash
+cp .env.example .env
+```
+
+The supplied `FE/.env.example` sets:
+
+```env
+VITE_API_URL=/api
+```
+
+Start the Vite development server:
+
+```bash
+npm run dev
+```
+
+The Vite configuration is intended to proxy `/api` requests to the backend on port `5000` during local development. Keep the backend running while using the frontend.
+
+### 4. Build the frontend
+
+```bash
+cd FE
+npm run build
+```
+
+To preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## Environment Configuration
+
+### Frontend
+
+The supplied frontend includes `FE/.env.example`:
+
+| Variable | Purpose | Local example |
+|---|---|---|
+| `VITE_API_URL` | API base URL used by the frontend | `/api` |
+
+For a separately hosted backend, set `VITE_API_URL` to the deployed API base URL ending in `/api`.
+
+Never put database credentials, private API keys, or server secrets in frontend environment variables prefixed with `VITE_`. Vite exposes these values to client-side code.
+
+### Backend
+
+Backend environment variables are pending verification from the latest backend source. Add the exact variable names and descriptions here after reviewing the backend configuration. Never commit real `.env` credentials.
+
+## Testing and Code Quality
+
+The supplied frontend includes tests for:
+
+- API service behavior.
+- Session handling.
+- Navigation behavior.
+- Placement eligibility, skill matching, and related helpers.
+
+Available frontend scripts:
+
+```bash
+cd FE
+npm run lint
+npm run build
+```
+
+The project also contains test files using the `.test.js` naming convention. The test runner and exact test command should be confirmed from the final frontend package configuration before adding a test command here.
+
+## Security Notes
+
+- Keep backend secrets and database credentials in environment variables.
+- Do not commit `.env` files containing real credentials.
+- Do not expose private server-side credentials through `VITE_` variables.
+- Protect privileged backend operations with server-side authentication and authorization checks.
+- Validate incoming data on the backend; frontend validation alone is not a security boundary.
+- Configure CORS and HTTPS appropriately for deployment.
+
+## Deployment
+
+Add the production URLs here after deployment.
+
+| Component | Deployment URL |
+|---|---|
+| Frontend application | `FRONTEND_DEPLOYMENT_LINK` |
+| Backend API | `BACKEND_DEPLOYMENT_LINK` |
+
+**Live Demo:** `FRONTEND_DEPLOYMENT_LINK`
 
 ## Project Status
 
-The project is being developed incrementally, with frontend functionality and backend API integration brought together in the shared repository.
+PlacementHub is an academic full-stack project under active development. The supplied React frontend contains public, student, and administrator page flows, a shared API service, session handling, and placement helper logic.
 
-The backend includes modular API routes, controllers, Mongoose models, database connectivity, and JWT authentication middleware. End-to-end behavior, route-level authorization, and deployment readiness should be confirmed through testing before the application is described as production-ready.
+The repository's backend documentation and implementation need a final cross-check against the supplied frontend before the API reference, setup instructions, and deployment details are marked complete.
 
 ## Future Improvements
 
-Potential areas for further development include:
+Potential areas to consider, depending on project requirements:
 
-- Automated API and integration tests
-- Consistent request validation and error handling
-- Comprehensive role-based authorization
-- API documentation with endpoint schemas
-- Centralized logging and monitoring
-- Production deployment and environment-specific configuration
+- Expand automated frontend and backend integration tests.
+- Publish a complete API reference with request and response examples.
+- Add centralized backend validation and error handling where needed.
+- Improve deployment monitoring and operational logging.
+- Add further placement analytics and reporting features.
 
-## License
+## Contributors
 
-Add a license if and when the project is distributed under a specific open-source or proprietary license.
+Add the confirmed project contributors and their GitHub profiles here.
+
+| Contributor | GitHub |
+|---|---|
+| Tarun Verma | [@Tarun-Verma01](https://github.com/Tarun-Verma01) |
+| Team member 2 | `GitHub username pending` |
+| Team member 3 | `GitHub username pending` |
+
+---
+
+<div align="center">
+
+**PlacementHub — Bringing campus placement workflows together.**
+
+</div>
