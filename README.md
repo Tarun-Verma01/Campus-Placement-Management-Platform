@@ -396,10 +396,8 @@ Potential areas to consider, depending on project requirements:
 
 ## Contributors
 
-Add the confirmed project contributors and their GitHub profiles here.
-
-| Contributor |
-|---|---|
+| Contributor Name |
+|---|
 | Tarun Verma |
 | Bhrat |
 | Arshdeep |
