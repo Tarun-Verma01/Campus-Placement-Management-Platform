@@ -1,0 +1,291 @@
+/* admin/css/admin.css
+   Admin-specific view, form, and table styles built on the shared design system.
+*/
+
+/* ---------- Views & Subsections ---------- */
+.dashboard-view {
+  display: block;
+}
+
+.dashboard-view[hidden] {
+  display: none !important;
+}
+
+.subsection {
+  margin-top: 20px;
+}
+
+.table-card {
+  overflow: hidden;
+}
+
+/* ---------- Job Form ---------- */
+.job-form-card {
+  padding: 22px;
+}
+
+.form-card-header {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.form-card-header h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-grid .form-group {
+  grid-column: span 2;
+}
+
+.form-grid .form-group.form-span-half {
+  grid-column: span 3;
+}
+
+.form-grid .form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.form-message {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.form-message-success {
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+  color: var(--ok-text);
+}
+
+.form-message-error {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+}
+
+.job-table-card {
+  margin-top: 18px;
+}
+
+/* ---------- Tables ---------- */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+thead th {
+  text-align: left;
+  padding: 12px 18px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+  color: #475569;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+thead th.th-actions {
+  text-align: right;
+}
+
+tbody td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+  color: var(--text-secondary);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr {
+  transition: background 0.12s ease;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+tbody td.cell-primary {
+  font-weight: 600;
+  color: var(--text);
+}
+
+tbody td.cell-email {
+  max-width: 280px;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+
+tbody td.cell-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+tbody td.actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.row-blocked {
+  background: #fffafa;
+}
+
+.row-blocked:hover {
+  background: #fef2f2;
+}
+
+.job-delete-btn {
+  margin-left: 6px;
+}
+
+/* ---------- Branch Distribution ---------- */
+.branch-share {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 170px;
+}
+
+.branch-pct {
+  min-width: 38px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-track {
+  flex: 1;
+  height: 8px;
+  min-width: 100px;
+  background: var(--primary-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 0.35s ease;
+}
+
+/* ---------- Branch Tags ---------- */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 220px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid #e0e7ff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Application Status Controls ---------- */
+.application-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.application-status {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.application-status:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+}
+
+.application-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ---------- Admin Responsive Overrides ---------- */
+@media (max-width: 960px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid .form-group,
+  .form-grid .form-group.form-span-half {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .job-form-card {
+    padding: 16px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  thead th,
+  tbody td {
+    padding: 11px 12px;
+  }
+}
