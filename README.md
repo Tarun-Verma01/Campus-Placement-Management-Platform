@@ -373,7 +373,7 @@ Add the production URLs here after deployment.
 
 | Component | Deployment URL |
 |---|---|
-| Frontend application | `FRONTEND_DEPLOYMENT_LINK` |
+| Frontend application | `[Live Demo](https://placement-h.netlify.app/)` |
 | Backend API | `BACKEND_DEPLOYMENT_LINK` |
 
 **Live Demo:** `FRONTEND_DEPLOYMENT_LINK`
