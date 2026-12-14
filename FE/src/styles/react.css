@@ -1,0 +1,35 @@
+/* Migration glue only; the original visual design remains in the preserved CSS. */
+.auth-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.auth-form .form-message {
+  margin-bottom: 14px;
+}
+.student-portal .form-message {
+  margin-top: 14px;
+}
+.job-card > .form-message {
+  margin-bottom: 0;
+}
+.public-page > .section {
+  scroll-margin-top: 68px;
+}
+.public-page > main > section {
+  scroll-margin-top: 68px;
+}
+.public-page.container.section {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
