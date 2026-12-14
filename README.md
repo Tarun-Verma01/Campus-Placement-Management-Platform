@@ -369,14 +369,12 @@ The project also contains test files using the `.test.js` naming convention. The
 
 ## Deployment
 
-Add the production URLs here after deployment.
-
-| Component | Deployment URL |
+| Component | Deployment Link |
 |---|---|
-| Frontend application | `[Live Demo](https://placement-h.netlify.app/)` |
-| Backend API | `BACKEND_DEPLOYMENT_LINK` |
+| Frontend Application | [PlacementHub Live Demo](https://placement-h.netlify.app/) |
+| Backend API | [Backend API](YOUR_BACKEND_URL) |
 
-**Live Demo:** `FRONTEND_DEPLOYMENT_LINK`
+**Visit PlacementHub:** [https://placement-h.netlify.app/](https://placement-h.netlify.app/)
 
 ## Project Status
 
