@@ -372,7 +372,7 @@ The project also contains test files using the `.test.js` naming convention. The
 | Component | Deployment Link |
 |---|---|
 | Frontend Application | [PlacementHub Live Demo](https://placement-h.netlify.app/) |
-| Backend API | [Backend API](YOUR_BACKEND_URL) |
+| Backend API | [Backend API]((https://placementhub-api-crl7.onrender.com)) |
 
 **Visit PlacementHub:** [https://placement-h.netlify.app/](https://placement-h.netlify.app/)
 
